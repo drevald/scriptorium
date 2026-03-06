@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: scriptorium-db
+    environment:
+      POSTGRES_DB: scriptorium
+      POSTGRES_USER: denis
+      POSTGRES_PASSWORD: 9rommit
+    ports:
+      - "5436:5432"
+    volumes:
+      - scriptorium-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: scriptorium-api
+    depends_on:
+      - db
+    environment:
+      DATABASE_USER: denis
+      DATABASE_PASSWORD: 9rommit
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/scriptorium
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+
+volumes:
+  scriptorium-pgdata:

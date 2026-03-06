@@ -1,0 +1,25 @@
+# Dumps and generated data
+data/
+
+# Environment secrets
+.env
+
+# Gradle
+.gradle/
+build/
+*.jar
+
+# Python
+scripts/__pycache__/
+scripts/*.pyc
+scripts/*.egg-info/
+scripts/venv/
+scripts/.venv/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
